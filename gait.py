@@ -182,3 +182,41 @@ def cop_curves(sensors, side, steps, n_points=101):
         ap_curves.append(np.interp(x_new, x_old, ap[a:b]))
         ml_curves.append(np.interp(x_new, x_old, ml[a:b]))
     return np.array(ap_curves), np.array(ml_curves)
+
+# --- whole-dataset helpers (step 6) ---
+def load_demographics():
+    """Demographics table indexed by subject ID, read line by line.
+
+    Column names are lower-cased (e.g. 'weight', 'age', 'hoehnyahr', 'updrs').
+    Rows with extra trailing fields are trimmed to the header length.
+    """
+    lines = (DATA_DIR / "demographics.txt").read_text(errors="replace").splitlines()
+    header = [h.strip().lstrip("\ufeff").lower() for h in lines[0].split("\t")]
+    keep = [i for i, h in enumerate(header) if h]           # drop blank header cells
+    rows = []
+    for line in lines[1:]:
+        if not line.strip():
+            continue
+        fields = [f.strip() for f in line.split("\t")]
+        fields += [""] * (len(header) - len(fields))
+        rows.append([fields[i] for i in keep])
+    demo = pd.DataFrame(rows, columns=[header[i] for i in keep])
+    for col in demo.columns:
+        if col not in ("id", "study", "group", "gender"):
+            demo[col] = pd.to_numeric(demo[col], errors="coerce")
+    demo = demo.set_index("id")
+    return demo[~demo.index.duplicated()]
+
+
+def all_steps(trial, body_weight_n):
+    """Step table for both feet with timing, force and pressure metrics.
+
+    Includes the 'valid' column; outlier strides are still in the table.
+    """
+    tables = []
+    for side, sensors in (("Left", trial["left_sensors"]), ("Right", trial["right_sensors"])):
+        steps = step_table(trial[side], body_weight_n)
+        steps = add_pressure_metrics(steps, sensors, side, body_weight_n)
+        steps["side"] = side
+        tables.append(steps)
+    return pd.concat(tables, ignore_index=True)
