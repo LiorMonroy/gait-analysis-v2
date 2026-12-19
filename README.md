@@ -13,4 +13,11 @@ v1 was in MATLAB with 12 participants. v2 aims to fix its limitations:
 - [x] Project setup
 - [x] Load and plot one walking trial
 - [x] Detect individual steps (heel strike, toe-off) and compute stance, swing and stride time
-- [x] Found insoles overestimate body weight by 33–44% vs scale weight; forces now normalised to insole-measured body weight
+- [x] Shared functions in `gait.py`; remove outlier strides (turns, pauses) using median ± 3 MAD
+- [x] Found insoles overestimate body weight vs scale weight (by 33–45% in the first two participants checked); forces now normalised to insole-measured body weight
+- [x] Centre of pressure as % of insole (sensor coordinates are arbitrary units, not mm); heel/toe loading; dip ratio
+- [ ] Run on all participants
+- [ ] Statistical tests (Control vs Parkinson's)
+- [ ] Summary figures
+- [ ] Foot-shaped pressure heatmap
+- [ ] Side-view walking animation
