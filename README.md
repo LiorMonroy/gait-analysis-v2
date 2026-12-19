@@ -8,7 +8,7 @@ v1 was written in MATLAB and used 12 participants. v2 rebuilds the analysis step
 
 | | v1 (MATLAB) | v2 (Python) |
 |---|---|---|
-| Participants | 12 | All usual-walking trials: [N] participants |
+| Participants | 12 | All usual-walking trials: [165] participants |
 | Stance time | Total contact time over the whole walk (~77 s) | Detected per step (~0.6–1.1 s) |
 | Force units | Raw newtons | % body weight |
 | COP units | Labelled mm (sensor coordinates are actually arbitrary units) | % of insole length |
