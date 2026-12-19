@@ -220,3 +220,17 @@ def all_steps(trial, body_weight_n):
         steps["side"] = side
         tables.append(steps)
     return pd.concat(tables, ignore_index=True)
+
+
+def sensor_curves(sensors, steps, body_weight_n, n_points=101):
+    """Each sensor's force during each stance, stretched to 0-100 % of stance.
+
+    Values in % body weight. Shape: (number of steps, n_points, 8 sensors).
+    """
+    x_new = np.linspace(0, 100, n_points)
+    curves = []
+    for a, b in zip(steps["heel_strike"], steps["toe_off"]):
+        x_old = np.linspace(0, 100, b - a)
+        s = sensors[a:b] / body_weight_n * 100
+        curves.append(np.column_stack([np.interp(x_new, x_old, s[:, k]) for k in range(8)]))
+    return np.array(curves)
