@@ -1,4 +1,4 @@
-""" Trial 1: loading one walking trial and looking at the raw data to test code.
+"""Part 2: loading one walking trial and looking at the raw data to test code.
 
 Each file is ~2 minutes of walking, sampled 100 times per second.
 Columns: time, 8 left-foot sensors, 8 right-foot sensors,

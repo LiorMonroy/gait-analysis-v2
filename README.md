@@ -13,3 +13,4 @@ v1 was in MATLAB with 12 participants. v2 aims to fix its limitations:
 - [x] Project setup
 - [x] Load and plot one walking trial
 - [x] Detect individual steps (heel strike, toe-off) and compute stance, swing and stride time
+- [x] Found insoles overestimate body weight by 33–44% vs scale weight; forces now normalised to insole-measured body weight

@@ -1,4 +1,4 @@
-"""Trial 3: detect individual steps (heel strike and toe-off) in one walking trial.
+"""Part 3: detect individual steps (heel strike and toe-off) in one walking trial.
 
 A foot counts as on the ground when its total force is above a threshold.
 Heel strike = the sample where force rises above the threshold.
