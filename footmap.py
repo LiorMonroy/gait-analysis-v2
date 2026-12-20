@@ -5,17 +5,13 @@ blend of the 8 sensor values, drawn inside a foot outline. It is a
 visualisation aid: colour between sensors is estimated, not measured.
 """
 import numpy as np
-from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Ellipse, PathPatch
 from matplotlib.path import Path as MPath
 from scipy.interpolate import splev, splprep
 
 from gait import SENSOR_X, SENSOR_Y
 
-# light (low pressure) -> deep red (high pressure)
-PRESSURE_CMAP = LinearSegmentedColormap.from_list(
-    "pressure_red", ["#fbf1ee", "#f7c6b8", "#ef8a73", "#dc3b30", "#a8101f", "#5c0011"])
-PRESSURE_CMAP.set_bad(alpha=0)
+from style import INK, LINE, MUTED, PRESSURE_CMAP
 
 # Foot outline in a local frame: u = toward big-toe side (+) / little-toe side (-),
 # v = heel (-) to toes (+), in the same arbitrary units as the sensor table.
@@ -85,11 +81,11 @@ class FootMap:
 
         self.image = ax.imshow(self._field(np.zeros(8)), origin="lower", extent=self.extent,
                                cmap=cmap, vmin=vmin, vmax=vmax, interpolation="bilinear")
-        ax.add_patch(PathPatch(MPath(self.sole), fill=False, lw=1.3, ec="#3d3a36"))
+        ax.add_patch(PathPatch(MPath(self.sole), fill=False, lw=1.4, ec=INK, joinstyle="round"))
         for cx, cy, w_, h, tilt in self.toes:
-            ax.add_patch(Ellipse((cx, cy), w_, h, angle=tilt, fill=False, lw=1.1, ec="#3d3a36"))
+            ax.add_patch(Ellipse((cx, cy), w_, h, angle=tilt, fill=False, lw=1.1, ec=INK))
         if show_sensors:
-            ax.plot(self.X, self.Y, "o", ms=2.5, color="#3d3a36", alpha=0.5)
+            ax.plot(self.X, self.Y, "o", ms=2.5, color=MUTED, alpha=0.6)
         ax.set_xlim(self.extent[:2])
         ax.set_ylim(self.extent[2:])
         ax.set_aspect("equal")
