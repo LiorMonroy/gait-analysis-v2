@@ -8,9 +8,11 @@ from pathlib import Path
 
 import numpy as np
 import matplotlib.pyplot as plt
+import style 
+style.apply()
 
 DATA_DIR = Path("data/gaitpdb")
-FILE = "GaPt03_01.txt"          # try a Parkinson's file later, e.g. GaPt03_01.txt
+FILE = "GaPt03_01.txt"          # Control example: GaCo01_01.txt
 
 # --- load ---
 data = np.loadtxt(DATA_DIR / FILE)
@@ -31,18 +33,18 @@ win = (time >= start) & (time <= end)
 
 fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
 
-ax1.plot(time[win], left_total[win], label="Left foot")
-ax1.plot(time[win], right_total[win], label="Right foot")
+ax1.plot(time[win], left_total[win], color=style.LEFT, label="Left foot")
+ax1.plot(time[win], right_total[win], color=style.RIGHT, label="Right foot")
 ax1.set_ylabel("Total force (N)")
-ax1.set_title(f"{FILE}: total force under each foot")
+ax1.set_title(f"{FILE}: total force under each foot", fontfamily=style.SERIF, fontsize=14)
 ax1.legend()
 
-colors = plt.cm.viridis(np.linspace(0, 1, 8))
+colors = style.PRESSURE_CMAP(np.linspace(0.3, 1, 8))      # heel (light) to toe (dark)
 for i in range(8):
     ax2.plot(time[win], left_sensors[win, i], color=colors[i], label=f"Sensor {i + 1}")
 ax2.set_ylabel("Force (N)")
 ax2.set_xlabel("Time (s)")
-ax2.set_title("Left foot: each of the 8 sensors")
+ax2.set_title("Left foot: each of the 8 sensors", fontfamily=style.SERIF, fontsize=14)
 ax2.legend(ncol=4, fontsize=8)
 
 fig.tight_layout()

@@ -12,8 +12,12 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 
-from footmap import PRESSURE_CMAP, FootMap
+import style
+from footmap import FootMap
+from style import DIFF_CMAP, PRESSURE_CMAP
 from gait import DATA_DIR, insole_body_weight, load_trial, sensor_curves, step_table, subject_id
+
+style.apply()
 
 PHASES = [5, 15, 35, 55, 75, 90]        # moments of stance to show (%)
 PHASE_NAMES = ["Heel strike", "Loading", "Mid-stance", "Mid-stance", "Push-off", "Toe-off"]
@@ -50,24 +54,26 @@ dmax = np.abs(difference).max()
 fig, axes = plt.subplots(3, len(PHASES), figsize=(1.8 * len(PHASES) + 1.6, 11))
 rows = [("Control", group_mean["Control"], PRESSURE_CMAP, 0, vmax),
         ("Parkinson's", group_mean["Parkinson's"], PRESSURE_CMAP, 0, vmax),
-        ("Difference\n(PD − Control)", difference, "RdBu_r", -dmax, dmax)]
+        ("Difference\n(PD − Control)", difference, DIFF_CMAP, -dmax, dmax)]
 for r, (name, values, cmap, lo, hi) in enumerate(rows):
     for c, phase in enumerate(PHASES):
         title = f"{PHASE_NAMES[c]}\n{phase}% stance" if r == 0 else None
         FootMap(axes[r, c], "Left", vmin=lo, vmax=hi, cmap=cmap, title=title).update(values[phase])
-    axes[r, 0].text(-0.15, 0.5, name, transform=axes[r, 0].transAxes, rotation=90,
-                    ha="center", va="center", fontsize=12, weight="bold")
+    axes[r, 0].text(-0.22, 0.5, name, transform=axes[r, 0].transAxes, rotation=90,
+                    ha="center", va="center", fontsize=14, fontfamily=style.SERIF)
 
-fig.subplots_adjust(left=0.07, right=0.86, top=0.85, bottom=0.03, wspace=0.05, hspace=0.12)
+fig.subplots_adjust(left=0.09, right=0.86, top=0.85, bottom=0.03, wspace=0.05, hspace=0.12)
 cax1 = fig.add_axes([0.88, 0.40, 0.015, 0.48])
 fig.colorbar(plt.cm.ScalarMappable(cmap=PRESSURE_CMAP, norm=plt.Normalize(0, vmax)), cax=cax1,
              label="Sensor force (% body weight)")
 cax2 = fig.add_axes([0.88, 0.05, 0.015, 0.26])
-fig.colorbar(plt.cm.ScalarMappable(cmap="RdBu_r", norm=plt.Normalize(-dmax, dmax)), cax=cax2,
-             label="Parkinson's − Control (% BW)\nblue = less, red = more")
+fig.colorbar(plt.cm.ScalarMappable(cmap=DIFF_CMAP, norm=plt.Normalize(-dmax, dmax)), cax=cax2,
+             label="Parkinson's − Control (% BW)\nsage = less, rose = more")
 n_c, n_p = len(per_subject["Control"]), len(per_subject["Parkinson's"])
-fig.suptitle(f"Average foot pressure through a step: Control (n={n_c}) vs Parkinson's (n={n_p})\n"
-             "Smoothed between 8 sensors per foot; shown on a left foot", fontsize=12, y=0.985)
+style.title(fig, f"Average foot pressure through a step", y=0.985)
+fig.text(0.5, 0.925, f"Control (n={n_c}) vs Parkinson's (n={n_p})  ·  smoothed between 8 sensors per foot  ·  left foot",
+         ha="center", fontsize=10, color=style.MUTED)
 Path("figures").mkdir(exist_ok=True)
 fig.savefig("figures/07_pressure_heatmap.png", dpi=150)
 plt.show()
+

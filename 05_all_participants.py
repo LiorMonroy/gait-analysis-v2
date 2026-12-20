@@ -11,6 +11,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+import style
+style.apply()
 
 from gait import DATA_DIR, G, all_steps, insole_body_weight, load_demographics, load_trial, subject_id
 
@@ -85,7 +87,7 @@ print("\nGroup averages (no statistics yet):")
 print(table.groupby("group")[preview].mean().T.round(2).to_string())
 
 # --- figure: calibration check and one key metric across everyone ---
-colors = {"Control": "tab:blue", "Parkinson's": "tab:orange"}
+colors = {"Control": style.CONTROL, "Parkinson's": style.PD}
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.5), gridspec_kw={"width_ratios": [2, 1]})
 
 if "insole_to_scale_ratio" in table:
@@ -94,7 +96,7 @@ if "insole_to_scale_ratio" in table:
     ax1.axhline(1, color="black", lw=1, ls="--")
     ax1.set_xlabel("Participants (sorted)")
     ax1.set_ylabel("Insole body weight / scale body weight")
-    ax1.set_title("Insole calibration check: 1.0 = insoles agree with the scale")
+    ax1.set_title("Insole calibration check: 1.0 = insoles agree with the scale", fontfamily=style.SERIF, fontsize=14)
     ax1.set_xticks([])
 
 rng = np.random.default_rng(0)
@@ -105,7 +107,7 @@ for i, (group, color) in enumerate(colors.items()):
 ax2.set_xticks([0, 1], list(colors))
 ax2.set_xlim(-0.6, 1.6)
 ax2.set_ylabel("Stride-time variability (CV %)")
-ax2.set_title("One dot per participant (line = median)")
+ax2.set_title("One dot per participant (line = median)", fontfamily=style.SERIF, fontsize=14)
 
 for group, color in colors.items():
     ax1.bar(0, 0, color=color, label=group)

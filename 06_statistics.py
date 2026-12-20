@@ -15,6 +15,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy import stats
 
+import style
+
+style.apply()
+
 METRICS = {
     "stride_s": "Stride time (s)",
     "stance_s": "Stance time (s)",
@@ -119,18 +123,19 @@ print(f"\n{results['significant'].sum()} of {len(results)} metrics differ signif
 r = results.sort_values("hedges_g").reset_index(drop=True)
 fig, ax = plt.subplots(figsize=(8.5, 0.38 * len(r) + 1.5))
 y = np.arange(len(r))
-ax.hlines(y, r["g_ci_low"], r["g_ci_high"], color="gray", lw=1.5)
+ax.hlines(y, r["g_ci_low"], r["g_ci_high"], color=style.LINE, lw=2.5)
 sig = r["significant"].values
-ax.scatter(r.loc[sig, "hedges_g"], y[sig], s=50, color="black", zorder=3, label="Significant (Holm p < 0.05)")
-ax.scatter(r.loc[~sig, "hedges_g"], y[~sig], s=50, facecolor="white", edgecolor="black", zorder=3,
+ax.scatter(r.loc[sig, "hedges_g"], y[sig], s=60, color=style.PD, zorder=3, label="Significant (Holm p < 0.05)")
+ax.scatter(r.loc[~sig, "hedges_g"], y[~sig], s=60, facecolor=style.BACKGROUND, edgecolor=style.MUTED, lw=1.5, zorder=3,
            label="Not significant")
-ax.axvline(0, color="gray", lw=1)
+ax.axvline(0, color=style.MUTED, lw=1)
 ax.set_yticks(y, r["label"])
 ax.set_xlabel("Hedges' g with 95% CI\n← lower in Parkinson's    |    higher in Parkinson's →")
-ax.set_title("How much each metric differs between groups")
+ax.set_title("How much each metric differs between groups", fontfamily=style.SERIF, fontsize=16, loc="left")
 ax.legend(loc="lower right", fontsize=8)
 ax.grid(axis="x", alpha=0.3)
 fig.tight_layout()
 Path("figures").mkdir(exist_ok=True)
 fig.savefig("figures/06_effect_sizes.png", dpi=150)
 plt.show()
+

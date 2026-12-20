@@ -9,9 +9,11 @@ from pathlib import Path
 
 import numpy as np
 import matplotlib.pyplot as plt
+import style
+style.apply()
 
 DATA_DIR = Path("data/gaitpdb")
-FILE = "GaCo01_01.txt"          # Parkinson's example: GaPt03_01.txt
+FILE = "GaCo01_01.txt"          # Parkinson's example: GaPt03_01.txt 
 FS = 100                        # samples per second
 
 MIN_CONTACT_S = 0.25            # shorter contacts are noise, not steps
@@ -77,23 +79,24 @@ fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 7))
 start, end = 20, 26
 win = (time >= start) & (time <= end)
 left = results["Left"]
-ax1.plot(time[win], forces["Left"][win], color="black", lw=1.2, label="Left foot force")
+ax1.plot(time[win], forces["Left"][win], color=style.INK, lw=1.2, label="Left foot force")
 ax1.axhline(left["thr"], color="gray", ls="--", lw=1, label="Contact threshold")
 hs_in = left["hs"][(time[left["hs"]] >= start) & (time[left["hs"]] <= end)]
 to_in = left["to"][(time[left["to"]] >= start) & (time[left["to"]] <= end)]
-ax1.plot(time[hs_in], forces["Left"][hs_in], "^", color="tab:green", ms=9, label="Heel strike")
-ax1.plot(time[to_in], forces["Left"][to_in], "v", color="tab:red", ms=9, label="Toe-off")
+ax1.plot(time[hs_in], forces["Left"][hs_in], "^", color="#4f7f74", ms=9, label="Heel strike")   # sage
+ax1.plot(time[to_in], forces["Left"][to_in], "v", color=style.ACCENT, ms=9, label="Toe-off")    # raspberry
 ax1.set_xlabel("Time (s)")
 ax1.set_ylabel("Force (N)")
-ax1.set_title(f"{FILE}: detected steps (left foot)")
-ax1.legend(loc="upper right", fontsize=8)
+ax1.set_title(f"{FILE}: detected steps (left foot)", fontfamily=style.SERIF, fontsize=14)
+ax1.set_ylim(0, forces["Left"][win].max() * 1.3)        # headroom above the peaks for the legend
+ax1.legend(loc="upper center", ncol=4, fontsize=8)
 
 # bottom: every stride across the whole walk
-for side, color in (("Left", "tab:blue"), ("Right", "tab:orange")):
+for side, color in (("Left", style.LEFT), ("Right", style.RIGHT)):
     ax2.plot(results[side]["stride"], "o-", ms=3, lw=0.8, color=color, label=f"{side} foot")
 ax2.set_xlabel("Stride number")
 ax2.set_ylabel("Stride time (s)")
-ax2.set_title("Stride time across the whole walk")
+ax2.set_title("Stride time across the whole walk", fontfamily=style.SERIF, fontsize=14)
 ax2.legend()
 
 fig.tight_layout()

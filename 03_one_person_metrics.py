@@ -10,11 +10,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+import style
+style.apply()
 
 from gait import G, insole_body_weight, load_trial, load_weights, stance_curves, step_table, subject_id
 
 FILES = ["GaCo01_01.txt", "GaPt03_01.txt"]
-COLORS = ["tab:blue", "tab:orange"]
+COLORS = [style.CONTROL, style.PD]
 
 weights = load_weights()
 fig, ax = plt.subplots(figsize=(8, 4.5))
@@ -60,7 +62,7 @@ for file, color in zip(FILES, COLORS):
 
 ax.set_xlabel("Stance (%)")
 ax.set_ylabel("Force (% body weight)")
-ax.set_title("Average force under the foot during stance (shaded = ±1 SD)")
+ax.set_title("Average force under the foot during stance (shaded = ±1 SD)", fontfamily=style.SERIF, fontsize=14)
 ax.set_xlim(0, 100)
 ax.legend()
 fig.tight_layout()
