@@ -47,10 +47,10 @@ v1 was written in MATLAB and used 12 participants. v2 rebuilds the analysis step
 - [x] Found insoles overestimate body weight vs scale weight; forces normalised to insole-measured body weight
 - [x] Centre of pressure as % of insole (sensor coordinates are arbitrary units, not mm); heel/toe loading; dip ratio
 - [x] Run on all participants (72 Control, 93 Parkinson's)
-- [ ] Statistical tests (Control vs Parkinson's)
-- [ ] Summary figures
-- [ ] Foot-shaped pressure heatmap
-- [ ] Side-view walking animation
+- [x] Statistical tests (Control vs Parkinson's)
+- [x] Summary figures
+- [x] Foot-shaped pressure heatmap
+- [x] Side-view walking animation
 
 ## Running it
 
